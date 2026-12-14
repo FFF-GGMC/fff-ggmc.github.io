@@ -1,0 +1,849 @@
+
+/* ==========================================
+   GRACE GARDEN MISSION CHURCH
+   NEW NATURE-INSPIRED DESIGN
+   ========================================== */
+
+:root {
+  --bg: #f7f4e6;
+  --card: #fffdf4;
+  --ink: #26421f;
+  --muted: #667a5d;
+  --navy: #3f6b30;
+  --gold: #c9a227;
+  --sand: #eef0dc;
+  --line: #e0dcc0;
+  --chip: #e8edd6;
+
+  --scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 500' preserveAspectRatio='xMaxYMax slice'%3E%3Crect width='1200' height='500' fill='%23e9f2d6'/%3E%3Ccircle cx='900' cy='140' r='110' fill='%23fff6c9'/%3E%3Cpath d='M0 380C250 320 500 380 760 340S1100 300 1200 330V500H0Z' fill='%23a9cf8a'/%3E%3Cg transform='translate(760 170)'%3E%3Crect y='90' width='220' height='130' fill='%23f5f0e0'/%3E%3Cpath d='M-12 92L110 30L232 92Z' fill='%23697f5c'/%3E%3Crect x='80' y='-20' width='60' height='112' fill='%23f5f0e0'/%3E%3Cpath d='M72-20L110-70L148-20Z' fill='%23697f5c'/%3E%3Cpath d='M110-70V-120M92-100H128' stroke='%23b08d2e' stroke-width='6'/%3E%3Crect x='95' y='150' width='30' height='70' rx='15' fill='%237a5c3a'/%3E%3C/g%3E%3Cpath d='M0 440C300 400 600 450 900 425S1150 410 1200 430V500H0Z' fill='%236f9a52'/%3E%3C/svg%3E");
+}
+
+.dark {
+  --bg: #101c12;
+  --card: #172a1a;
+  --ink: #e9f2e2;
+  --muted: #a3bb9d;
+  --navy: #24441c;
+  --sand: #14241a;
+  --line: #2c4630;
+  --chip: #1f3a26;
+}
+
+h1, h2, h3, .brand {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+}
+
+/* HEADER */
+
+.top {
+  background: var(--bg);
+  border-bottom: 1px solid var(--gold);
+}
+
+.brand {
+  gap: 8px;
+  color: var(--ink);
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+}
+
+.brand small {
+  font-family: 'DM Sans', sans-serif;
+}
+
+#menu a {
+  color: var(--ink);
+}
+
+#menu a.on {
+  border-color: var(--gold);
+}
+
+#theme {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+/* ==========================================
+   WELCOME HERO
+   ========================================== */
+
+#hero {
+  background: linear-gradient(135deg, #3f6b30, #6f9a52);
+}
+
+#hero.welcome {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 640px;
+  padding: 65px 0;
+  color: #eef3e4;
+
+  background:
+    linear-gradient(
+      90deg,
+      #101d13 0%,
+      #101d13 27%,
+      rgba(16, 29, 19, .88) 39%,
+      rgba(16, 29, 19, .15) 72%,
+      transparent 100%
+    ),
+    var(--scene) right center / cover no-repeat,
+    #101d13;
+
+  border-top: 1px solid var(--gold);
+}
+
+#hero.welcome .hero-in {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 660px);
+  align-items: center;
+  gap: 0;
+}
+
+#hero.welcome .hero-in > div {
+  max-width: 660px;
+}
+
+#hero.welcome h1 {
+  max-width: 650px;
+  margin: 20px 0 26px;
+
+  color: #edf3e4;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(3rem, 6vw, 5.6rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -2px;
+}
+
+#hero.welcome .eyebrow {
+  color: #829b40;
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+#hero.welcome .eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 150px;
+  height: 2px;
+  margin-left: 16px;
+  vertical-align: middle;
+  background: var(--gold);
+}
+
+#hero.welcome .tagline {
+  display: block;
+  margin: 0 0 26px;
+  color: #d7e2b9;
+  font: italic 500 1.65rem 'Cormorant Garamond', Georgia, serif;
+}
+
+#hero.welcome .by,
+#hero.welcome #heroVerse {
+  display: none;
+}
+
+#hero.welcome .actions {
+  margin-top: 26px;
+}
+
+#hero.welcome .ghost {
+  padding: 16px 32px;
+  background: #3f6b30;
+  border: 0;
+  border-radius: 40px;
+  color: white;
+  font-weight: 700;
+  transition: background .2s, transform .2s;
+}
+
+#hero.welcome .ghost:hover {
+  background: #568744;
+  transform: translateY(-3px);
+}
+
+/* NORMAL SERMON HERO */
+
+#hero:not(.welcome) {
+  min-height: 420px;
+  background-position: center;
+  background-size: cover;
+}
+
+/* ==========================================
+   SECTION HEADINGS
+   ========================================== */
+
+.band {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 56px 24px 0;
+}
+
+.band h2 {
+  margin: 6px 0 14px;
+  color: var(--ink);
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+}
+
+.eyebrow.dark {
+  color: #6b7f3a;
+}
+
+.dark .eyebrow.dark {
+  color: var(--gold);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.two-col,
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ==========================================
+   LATEST SERMON WITH ACTUAL UPLOADED PHOTO
+   ========================================== */
+
+#lessonCard::before {
+  content: 'Latest Sermon';
+  display: block;
+  margin-bottom: 18px;
+  padding-bottom: 8px;
+
+  color: var(--ink);
+  font: 600 1.9rem 'Playfair Display', Georgia, serif;
+
+  border-bottom: 1px solid var(--gold);
+}
+
+.lcard {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+
+  box-shadow: 0 10px 30px #0001;
+}
+
+/* Sermon picture */
+
+.lart {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+
+  min-height: 390px;
+  padding: 32px;
+
+  overflow: hidden;
+  background: linear-gradient(160deg, #7fa85f, #3b6b2c);
+  color: white;
+}
+
+.lart img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  z-index: 0;
+}
+
+.lart::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    0deg,
+    rgba(12, 27, 14, .85),
+    rgba(12, 27, 14, .08) 75%
+  );
+
+  z-index: 1;
+}
+
+.lart small,
+.lart b,
+.lart span {
+  position: relative;
+  z-index: 2;
+}
+
+.lart small {
+  letter-spacing: 2px;
+}
+
+.lart b {
+  color: #e6ce76;
+  font: 700 4rem/1 'Playfair Display', Georgia, serif;
+}
+
+.lbody {
+  padding: 32px;
+  color: var(--ink);
+}
+
+.lbody h2 {
+  margin: 12px 0 8px;
+}
+
+.lbody h4 {
+  margin: 12px 0 4px;
+}
+
+.lbody li {
+  margin: 6px 0;
+}
+
+/* Sermon tabs */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.chips button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--chip);
+  color: var(--ink);
+  font: 500 .9rem 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+.chips button.on {
+  background: var(--navy);
+  color: white;
+}
+
+.dark .chips button.on {
+  background: var(--gold);
+  color: #14224a;
+}
+
+/* ==========================================
+   LATEST MESSAGES
+   ========================================== */
+
+.cards3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.msg {
+  display: block;
+  overflow: hidden;
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: 0 6px 20px #0001;
+  transition: transform .2s;
+}
+
+.msg:hover {
+  transform: translateY(-4px);
+}
+
+.art {
+  position: relative;
+  height: 220px;
+  display: grid;
+  place-items: center;
+}
+
+.play {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f9f6ef;
+  color: #14224a;
+}
+
+.heart {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+
+  width: 36px;
+  height: 36px;
+
+  border: 0;
+  border-radius: 50%;
+  background: #f9f6ef;
+  color: #c0392b;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.mbody {
+  padding: 16px 20px 20px;
+  color: var(--ink);
+}
+
+.mbody h3 {
+  margin: 0 0 6px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.mbody p,
+.mbody small {
+  display: block;
+  margin: 2px 0;
+  color: var(--muted);
+}
+
+/* ==========================================
+   EVENTS
+   ========================================== */
+
+#daily {
+  grid-template-columns: 1fr;
+}
+
+.navy-card {
+  padding: 36px;
+  background: linear-gradient(135deg, #3f6b30, #6f9a52);
+  color: white;
+  border-radius: 24px;
+}
+
+.navy-card h2 {
+  color: white;
+  font-size: 2rem;
+}
+
+.navy-card b {
+  color: var(--gold);
+}
+
+.white-card {
+  padding: 28px;
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px #0001;
+}
+
+.white-card h2 {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gold);
+}
+
+#events {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.event {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.event > div:nth-child(2) {
+  flex: 1;
+}
+
+.event small {
+  display: block;
+  color: var(--muted);
+}
+
+.event button {
+  padding: 6px 14px;
+}
+
+.when {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.when b {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.when small {
+  font-size: .65rem;
+  letter-spacing: 1px;
+}
+
+/* ==========================================
+   MOMENTS TOGETHER
+   ========================================== */
+
+.mosaic {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 200px 200px;
+  gap: 14px;
+}
+
+.tile {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  cursor: pointer;
+  background: var(--chip);
+}
+
+.tile.t0 {
+  grid-row: 1 / 3;
+}
+
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .3s;
+}
+
+.tile:hover img {
+  transform: scale(1.05);
+}
+
+.tile span {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: #0009;
+  color: white;
+  font-size: .8rem;
+}
+
+/* ==========================================
+   SERVICE SCHEDULE
+   ========================================== */
+
+.sandbg {
+  margin-top: 56px;
+  padding-bottom: 56px;
+  background: var(--sand);
+}
+
+.srow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.white-card label {
+  display: block;
+  margin: 12px 0 4px;
+  font-weight: 700;
+}
+
+.white-card input,
+.white-card textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+#rsvp {
+  padding: 24px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--ink);
+}
+
+#rsvp input {
+  display: block;
+  width: 100%;
+  margin: 6px 0 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 90px;
+  transform: translateX(-50%);
+  z-index: 50;
+  padding: 12px 22px;
+  border-radius: 30px;
+  background: var(--gold);
+  color: #14224a;
+  font-weight: 700;
+}
+
+#toast:empty {
+  display: none;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+.foot {
+  margin-top: 40px;
+  background: linear-gradient(180deg, #4b7a38, #2f5524);
+  color: #e8ebf5;
+}
+
+.foot-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr;
+  gap: 32px;
+  padding-bottom: 28px;
+}
+
+.foot h3 {
+  margin: 0 0 8px;
+}
+
+.foot .links a {
+  display: block;
+  margin: 8px 0;
+  opacity: .85;
+}
+
+.foot form div {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.foot input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 30px;
+}
+
+.copy {
+  margin: 0 auto;
+  padding: 18px 24px 24px;
+  border-top: 1px solid #ffffff22;
+  font-size: .9rem;
+  opacity: .8;
+}
+
+/* ==========================================
+   DARK MODE
+   ========================================== */
+
+.dark .card,
+.dark .three article,
+.dark .tiles article,
+.dark .facts,
+.dark details,
+.dark blockquote,
+.dark .youth blockquote {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.dark #about h1,
+.dark #about h2,
+.dark .stats b,
+.dark blockquote cite {
+  color: var(--gold);
+}
+
+.dark input,
+.dark select {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.dark .lead,
+.dark figcaption {
+  color: var(--muted);
+}
+
+.dark dialog {
+  background: var(--card);
+  color: var(--ink);
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+   ========================================== */
+
+.tabs {
+  display: none;
+}
+
+@media (max-width: 800px) {
+
+  body {
+    padding-bottom: 72px;
+  }
+
+  #menu,
+  #visitBtn,
+  kbd {
+    display: none;
+  }
+
+  .find {
+    flex: 1;
+  }
+
+  #hero.welcome {
+    min-height: 560px;
+    padding: 65px 0;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(16, 29, 19, .96),
+        rgba(16, 29, 19, .78)
+      ),
+      var(--scene) center / cover no-repeat;
+  }
+
+  #hero.welcome .hero-in {
+    padding: 0 24px;
+  }
+
+  #hero.welcome h1 {
+    font-size: clamp(2.8rem, 12vw, 4.2rem);
+    letter-spacing: -1px;
+  }
+
+  #hero.welcome .eyebrow::after {
+    width: 55px;
+  }
+
+  #hero.welcome .tagline {
+    font-size: 1.35rem;
+  }
+
+  .hero-in,
+  .two-col,
+  .two,
+  .lcard,
+  .cards3,
+  .foot-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lart {
+    min-height: 300px;
+  }
+
+  .lbody {
+    padding: 24px;
+  }
+
+  #hero:not(.welcome) {
+    padding: 40px 24px;
+  }
+
+  .mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+
+  .tile.t0 {
+    grid-column: 1 / 3;
+    grid-row: auto;
+    height: 220px;
+  }
+
+  .tile {
+    height: 150px;
+  }
+
+  .tabs {
+    display: flex;
+    justify-content: space-around;
+
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+
+    padding: 8px;
+    background: var(--card);
+    border-top: 1px solid var(--line);
+  }
+
+  .tabs a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.2rem;
+    color: var(--muted);
+  }
+
+  .tabs a small {
+    font-size: .7rem;
+  }
+
+  .tabs a.on {
+    color: var(--gold);
+    font-weight: 700;
+  }
+}

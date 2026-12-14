@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14264d">
+  <meta name="description" content="Grace Garden Mission Church — worship, grow in faith, and serve together.">
+  <title>Grace Garden Mission Church</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/about.css">
+</head>
+<body>
+  <!-- TOP BAR -->
+  <header class="top">
+    <a class="brand" href="#/"><span class="cross">✝</span><span>Grace Garden<small>MISSION CHURCH</small></span></a>
+    <label class="find"><span>⌕</span><input id="search" type="search" placeholder="Search title, speaker, verse"><kbd>Ctrl K</kbd></label>
+    <nav id="menu"><a href="#/">Home</a><a href="#/sermons">Sermons</a><a href="#/activities">Activities</a><a href="#/about">About</a><a href="login.html">Log in</a></nav>
+    <button id="theme" aria-label="Dark mode">☾</button>
+    <button id="visitBtn" class="gold" data-scroll="visit">Plan a visit</button>
+  </header>
+  <button id="goBack" class="btn">← Back</button>
+
+  <!-- HERO (home at single sermon) -->
+  <section id="hero">
+    <div class="hero-in">
+      <div>
+        <p class="eyebrow" id="eyebrow">LATEST SERMON</p>
+        <h1 id="title"></h1>
+        <div class="by"><span id="avatar"></span><div><b id="speaker"></b><small id="detail"></small></div></div>
+        <div class="actions">
+          <a id="watch" class="gold" target="_blank" rel="noopener">▶ Watch Sermon</a>
+          <button id="readNotes" class="ghost" data-scroll="lessonCard">Read Notes</button>
+        </div>
+      </div>
+      <aside id="heroVerse" class="glass" hidden><span class="quote">“</span><p id="hv"></p><b id="hr"></b></aside>
+    </div>
+  </section>
+  <p id="notes" class="wrap"></p>
+  <section id="lesson" class="wrap">
+    <h2>Lesson</h2>
+    <div id="viewer">
+      <div id="page"></div>
+      <div class="controls">
+        <button class="btn" id="back">‹ Previous</button><span id="count"></span>
+        <button class="btn" id="forward">Next ›</button><button class="btn" id="full">⛶ Full screen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <div id="home">
+    <section id="lessonCard" class="band" hidden>
+      <article class="lcard">
+        <div class="lart"><small>LESSON VERSE</small><b id="lnum"></b><span id="lref"></span></div>
+        <div class="lbody">
+          <div class="chips" id="ltabs"><button class="on" data-tab="sum">Summary</button><button data-tab="notes">Notes</button></div>
+          <h2 id="ltitle"></h2>
+          <div id="tab-sum">
+            <p id="ltext" class="muted"></p>
+            <div class="two" id="lextra">
+              <div><h4>Key Takeaways</h4><ul id="ltake"></ul></div>
+              <div><h4>Discussion Questions</h4><ul id="lask"></ul></div>
+            </div>
+          </div>
+          <div id="tab-notes" hidden><p id="lnotes" class="muted"></p></div>
+          <div class="actions"><a id="ldl" class="gold" download>Download PDF</a><a id="lview" class="ghost2">View Slides</a></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="messages" class="band">
+      <div class="head"><div><p class="eyebrow dark">SERMONS</p><h2>Latest Messages</h2></div><a class="ghost2" href="#/sermons">View all sermons</a></div>
+      <div class="chips" id="topics"></div>
+      <div class="cards3" id="msgs"></div>
+    </section>
+
+    <section id="daily" class="band two-col">
+      <article id="votd" class="navy-card" hidden>
+        <p class="eyebrow">LIFE VERSE</p><h2 id="vtext"></h2><b id="vref"></b>
+        <div class="actions"><button id="vshare" class="gold">Share</button><button id="vcopy" class="ghost">Copy link</button></div>
+      </article>
+      <article class="white-card"><h2>Upcoming Events</h2><div id="events"></div></article>
+    </section>
+
+    <section id="moments" class="band">
+      <p class="eyebrow dark">OUR COMMUNITY</p><h2>Moments Together</h2>
+      <div id="mosaic" class="mosaic"></div>
+    </section>
+
+    <section id="visit" class="sandbg"><div class="band two-col">
+      <div>
+        <p class="eyebrow dark">JOIN US</p><h2>Service Schedule</h2>
+        <div id="sched"></div><p id="place" class="muted"></p>
+        <a id="directions" class="ghost2" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <form id="prayer" class="white-card">
+        <h2>Prayer Request</h2>
+        <p class="muted">Share what is on your heart. Our team will pray with you.</p>
+        <label>Name (optional)<input name="name" maxlength="80"></label>
+        <label>Prayer request<textarea name="request" rows="5" maxlength="1000" required></textarea></label>
+        <button class="gold">Send request</button>
+      </form>
+    </div></section>
+  </div>
+
+  <!-- SERMONS -->
+  <section id="sermons" class="wrap">
+    <h2>Sermons</h2>
+    <div class="controls">
+      <select id="who"></select><input id="when" type="month">
+      <select id="sort"><option value="new">Newest</option><option value="old">Oldest</option></select>
+    </div>
+    <div id="list" class="grid"></div>
+    <button class="btn" id="load">Load more</button>
+  </section>
+
+  <!-- ACTIVITIES AT ACHIEVEMENTS -->
+  <section id="activities" class="wrap">
+    <h2>Activities and Achievements</h2>
+    <div class="controls">
+      <select id="kind"><option>All</option><option>Activities</option><option>Achievements</option></select>
+      <input id="month" type="month">
+    </div>
+    <div id="cards" class="grid"></div>
+  </section>
+
+  <!-- ABOUT US -->
+  <section id="about"><div id="aboutBox"></div></section>
+
+  <section id="missing" class="wrap"><h2>Page not found</h2><a class="btn" href="#/">Go to Home</a></section>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div class="band foot-grid">
+      <div><h3>Grace Garden Mission Church</h3><p id="fAddress"></p></div>
+      <div class="links"><b>Explore</b><a href="#/sermons">Sermons</a><a href="#/activities">Activities</a><a href="#/about">About</a></div>
+      <form id="subscribe"><b>New sermon updates</b>
+        <div><input type="email" name="email" placeholder="Your email" required><button class="gold">Subscribe</button></div></form>
+    </div>
+    <p class="band copy">© <span id="year"></span> Grace Garden Mission Church</p>
+  </footer>
+
+  <!-- MOBILE MENU -->
+  <nav class="tabs"><a href="#/">⌂<small>Home</small></a><a href="#/sermons">▶<small>Sermons</small></a><a href="#/activities">▦<small>Events</small></a><a href="#/about">ℹ<small>About</small></a></nav>
+
+  <!-- RSVP -->
+  <dialog id="rsvp"><form id="rsvpForm">
+    <h3 id="rsvpTitle"></h3>
+    <label>Name<input name="name" required maxlength="80"></label>
+    <label>Contact (optional)<input name="contact" maxlength="80"></label>
+    <button class="gold">Confirm RSVP</button>
+    <button type="button" class="ghost2" id="rsvpClose">Cancel</button>
+  </form></dialog>
+
+  <!-- PHOTO VIEWER -->
+  <dialog id="box">
+    <button class="btn" id="close">✕ Close</button>
+    <img id="big" alt=""><p id="caption"></p>
+    <button class="btn" id="older">‹</button> <button class="btn" id="newer">›</button>
+  </dialog>
+
+  <p id="setupNotice" class="setup-notice" role="alert" hidden></p>
+  <p id="toast" role="status"></p>
+  <script src="js/config.js"></script>
+  <script src="js/modules-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/landing.js"></script>
+  <script src="js/about.js"></script>
+</body>
+</html>

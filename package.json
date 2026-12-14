@@ -1,0 +1,12 @@
+{
+  "name": "grace-garden-mission-church",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "check": "node scripts/check.js",
+    "dev": "node scripts/dev-server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,68 @@
+/* ===== BASE ===== */
+* { box-sizing:border-box; }
+body { margin:0; font-family:'DM Sans',system-ui,sans-serif; color:#222; background:#fff; }
+a { color:inherit; text-decoration:none; }
+[hidden] { display:none !important; }
+header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:12px 24px; }
+.brand { display:flex; gap:8px; font-weight:700; font-size:1.2rem; }
+.brand small { display:block; font-size:.6rem; letter-spacing:3px; }
+#search { flex:0 1 340px; }
+input,select { padding:10px 16px; border:1px solid #777; border-radius:30px; font:inherit; }
+nav { display:flex; flex-wrap:wrap; gap:20px; }
+nav .active { border-bottom:3px solid #0b2653; font-weight:700; }
+.btn { display:inline-block; margin:6px; padding:10px 18px; border:0; border-radius:20px; background:#0b2653; color:#fff; font:inherit; cursor:pointer; }
+
+/* ===== BANNER ===== */
+#hero { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px; min-height:65vh; padding:40px 6vw; color:#fff;
+  background:linear-gradient(120deg,#0b2653,#1d4b72); background-size:cover; background-position:center; }
+#hero h1 { margin:0; font:400 clamp(2.4rem,6vw,4rem)/1 'Bebas Neue',Impact,sans-serif; }
+#hero h2,#hero p { margin:4px 0; }
+.pill { background:#fff; color:#111; padding:12px 40px; border-radius:12px; font-weight:700; }
+
+/* ===== PAGES AT CARDS ===== */
+.wrap { max-width:1100px; margin:auto; padding:24px 20px; text-align:center; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); gap:22px; text-align:left; margin-top:16px; }
+.card { border:1px solid #ddd; border-radius:12px; padding:12px; }
+.card > img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; }
+.cover,.small-photo { padding:0; border:0; background:none; cursor:pointer; }
+.cover { width:100%; }
+.cover img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; }
+.small-photo img { width:72px; height:60px; margin:4px 4px 0 0; object-fit:cover; border-radius:6px; }
+.small { font-size:.85rem; }
+dialog { max-width:95vw; border:0; border-radius:12px; text-align:center; }
+dialog img { display:block; max-width:100%; max-height:70vh; margin:auto; }
+
+/* ===== LESSON ===== */
+#page canvas { display:block; width:100%; height:auto; }
+.controls { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; padding:10px; }
+#viewer:fullscreen { display:flex; flex-direction:column; background:#000; color:#fff; }
+#viewer:fullscreen #page { flex:1; min-height:0; }
+#viewer:fullscreen canvas { height:100%; object-fit:contain; }
+/* ===== ABOUT US ===== */
+#about { max-width:1100px; margin:auto; padding:24px 20px; }
+#about h1 { font:700 clamp(2rem,5vw,3rem) Georgia,serif; text-align:center; color:#0b2653; margin:8px 0; }
+#about h2 { font-family:Georgia,serif; color:#1f4d3a; border-bottom:2px solid #c9a227; padding-bottom:6px; }
+.lead { text-align:center; font-size:1.1rem; color:#555; }
+.service { margin:28px 0; }
+.service figure { margin:16px 0; }
+.service figure img { width:100%; max-height:420px; object-fit:cover; border-radius:16px; box-shadow:0 8px 24px #0003; }
+figcaption { text-align:center; font-size:.9rem; color:#666; margin-top:6px; }
+.facts { background:#f7f1e3; border-radius:12px; padding:8px 20px; }
+blockquote { margin:20px 0; padding:20px 24px; text-align:center; background:#f7f1e3; border-left:6px solid #c9a227; border-radius:12px; font:1.2rem Georgia,serif; }
+blockquote cite { display:block; color:#1f4d3a; font-weight:700; margin:6px 0; }
+.three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.three article,.tiles article { background:#fff; border:1px solid #e4dcc7; border-top:5px solid #c9a227; border-radius:16px; padding:18px; box-shadow:0 4px 14px #0001; transition:transform .2s; }
+.three article:hover,.tiles article:hover { transform:translateY(-4px); }
+.youth h2 { color:#0b2653; }
+.youth blockquote { background:#e9f0fa; border-color:#0b2653; }
+.youth article { border-top-color:#0b2653; }
+.divider { border:0; height:4px; margin:40px 0; background:linear-gradient(90deg,transparent,#c9a227,transparent); }
+.tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr)); gap:18px; margin-top:14px; }
+.tiles img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:10px; }
+.leaders img { aspect-ratio:1; border-radius:50%; }
+.stats article { text-align:center; }
+.stats b { display:block; font:700 2rem Georgia,serif; color:#1f4d3a; }
+.photo { padding:0; border:0; background:none; cursor:pointer; }
+details { background:#f7f1e3; border-radius:10px; padding:12px 16px; margin:8px 0; }
+summary { cursor:pointer; font-weight:700; }
+@media (max-width:800px) { .three { grid-template-columns:1fr; } }

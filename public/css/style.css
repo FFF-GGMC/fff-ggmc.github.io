@@ -1,0 +1,91 @@
+/* ===== COLORS: cream + nature green + gold ===== */
+:root { --bg:#f7f4e6; --card:#fffdf4; --text:#26421f; --muted:#667a5d; --green:#3f6b30; --deep:#2f5524; --leaf:#6f9a52; --mint:#eef2dc; --gold:#c9a227; --wine:#a63d40; --line:#e0dcc0; }
+.dark { --bg:#101c12; --card:#172a1a; --text:#e9f2e2; --muted:#a3bb9d; --green:#4f8a3c; --deep:#24441c; --mint:#1d3322; --line:#2c4630; }
+
+/* ===== BASE ===== */
+* { box-sizing:border-box; }
+body { margin:0; font-family:'DM Sans',system-ui,sans-serif; background:var(--bg); color:var(--text); }
+h1,h2,h3 { font-family:'Playfair Display',Georgia,serif; }
+input,select,textarea { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--text); font:inherit; }
+:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+button { padding:9px 18px; border:0; border-radius:30px; background:var(--green); color:#fff; font:inherit; font-weight:700; cursor:pointer; margin:3px; }
+button:hover { filter:brightness(1.1); }
+label { display:block; margin:10px 0; }
+.inline input { width:auto; }
+
+/* ===== LOGIN ===== */
+.login { position:relative; display:grid; place-items:center; min-height:100vh; padding:24px 24px 170px; overflow:hidden;
+  background:radial-gradient(circle at 20% 15%,#e3f2cc,transparent 45%),radial-gradient(circle at 85% 80%,#b9d896,transparent 50%),linear-gradient(180deg,#eaf3d6,#cfe5b4); }
+.leaves { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.home-link { position:absolute; top:16px; left:16px; z-index:2; padding:8px 16px; border-radius:20px; background:#fffdf4cc; color:var(--deep); font-weight:700; text-decoration:none; }
+.arch { position:relative; z-index:1; width:min(410px,100%); padding:30px 36px 20px; background:#fffdf4f0; color:#26421f; text-align:center;
+  border:1px solid var(--gold); border-radius:46px 46px 22px 22px; box-shadow:0 24px 60px #2f552455; }
+.logo { width:58px; height:58px; }
+.arch h1 { margin:4px 0 6px; font-size:1.7rem; line-height:1.2; color:var(--deep); }
+.portal { margin:0 0 10px; font-size:.78rem; letter-spacing:2px; color:var(--muted); }
+.arch label { text-align:left; font-weight:700; margin:10px 0 4px; }
+.arch label.inline { display:flex; align-items:center; gap:6px; font-weight:400; margin:6px 0; }
+.field { display:flex; align-items:center; gap:8px; margin-top:4px; padding:0 12px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+.field input { border:0; padding:12px 0; background:none; color:#26421f; }
+.field i { font-style:normal; }
+.field button { background:none; margin:0; padding:0 4px; color:#26421f; }
+.opts { display:flex; justify-content:space-between; align-items:center; }
+.opts a,.note a { color:#8a6d12; }
+.go { width:100%; margin:10px 0 6px; padding:13px; background:var(--green); font-size:1.05rem; }
+.note { margin:6px 0 0; font-size:.8rem; color:var(--muted); }
+#error { min-height:1.2em; margin:4px 0; color:#c0392b; font-size:.9rem; }
+#error.info { color:var(--green); }
+.bible { position:absolute; bottom:44px; left:50%; width:min(380px,80%); transform:translateX(-50%); filter:drop-shadow(0 8px 10px #0003); }
+.verse { position:absolute; bottom:12px; left:0; right:0; margin:0; padding:0 16px; text-align:center; color:#1f3d1a; font:italic 600 1.2rem 'Cormorant Garamond',serif; }
+
+/* ===== DASHBOARD LAYOUT ===== */
+.layout { display:flex; min-height:100vh; }
+.side { display:flex; flex-direction:column; width:262px; flex-shrink:0; background:linear-gradient(180deg,#4b7a38,#2f5524); color:#fff; }
+.logo-box { padding:26px 16px 14px; text-align:center; }
+.logo-box svg { width:54px; height:54px; }
+.logo-box b { display:block; font:700 1.35rem 'Playfair Display',serif; }
+.logo-box small { letter-spacing:3px; font-size:.62rem; opacity:.85; }
+nav { display:flex; flex-direction:column; flex:1; padding:8px 10px 10px; }
+nav button { display:block; width:100%; margin:1px 0; padding:9px 12px; text-align:left; border-radius:8px; background:transparent; color:#eef6e4; font-weight:500; font-size:.92rem; }
+nav button:hover { background:#ffffff1f; }
+nav button.on { background:#7aa862; color:#fff; font-weight:700; }
+.side::after { content:'“Be still, and know that I am God.”\A Psalm 46:10'; white-space:pre-line; padding:18px 14px 22px; text-align:center; color:#dcebcf; font:italic 500 1.05rem/1.5 'Cormorant Garamond',serif; }
+.content { flex:1; min-width:0; }
+.topbar { display:flex; justify-content:flex-end; align-items:center; gap:10px; padding:14px 28px 0; }
+.topbar button { margin:0; background:var(--card); color:var(--deep); border:1px solid var(--gold); }
+main { padding:10px 28px 28px; }
+main::after { content:'“The Lord is my shepherd; I shall not want.” — Psalm 23:1'; display:block; margin-top:40px; text-align:center; color:var(--muted); font:italic 1.1rem 'Cormorant Garamond',serif; }
+
+/* ===== HEADINGS, PANELS, STAT CARDS ===== */
+main > h2 { margin:18px 0 12px; padding-bottom:8px; font-size:1.5rem; color:var(--deep); border-bottom:1px solid var(--gold); }
+.dark main > h2 { color:var(--text); }
+.panel { background:var(--card); padding:20px; border-radius:16px; border:1px solid var(--line); border-top:4px solid var(--gold); margin:12px 0; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin:14px 0; }
+.stats div { display:flex; flex-direction:column; align-items:center; padding:16px 10px; text-align:center; background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:0 4px 14px #2f55240f; }
+.stats i { font-style:normal; font-size:1.5rem; }
+.stats b { font:700 1.7rem 'Cormorant Garamond',serif; color:var(--deep); }
+.dark .stats b { color:var(--leaf); }
+.stats span { color:var(--muted); font-size:.9rem; }
+
+/* ===== BUTTONS AT TABLE ===== */
+button.primary { background:var(--deep); }
+button.edit { background:#2f5524; }
+button.danger { background:var(--wine); }
+button.soft { background:var(--card); color:var(--deep); border:1px solid var(--gold); }
+.scroll { overflow-x:auto; margin-top:12px; border:1px solid var(--line); border-radius:14px; }
+table { width:100%; border-collapse:collapse; background:var(--card); }
+th { background:var(--green); color:#fff; font-weight:500; }
+th,td { padding:12px; border-bottom:1px solid var(--line); text-align:left; white-space:pre-line; }
+tbody tr:nth-child(even) td { background:var(--mint); }
+.thumb { display:block; max-width:120px; max-height:90px; border-radius:8px; }
+.thumb[hidden] { display:none; }
+#toast { position:fixed; right:16px; bottom:16px; z-index:50; background:var(--gold); color:#2b2a10; padding:12px 18px; border-radius:30px; font-weight:700; }
+#toast:empty { display:none; }
+
+/* ===== MOBILE AT PRINT ===== */
+@media (max-width:760px) {
+  .layout { display:block; } .side { width:100%; } .side::after { display:none; }
+  nav { flex-direction:row; flex-wrap:wrap; } nav button { width:auto; }
+  main,.topbar { padding-left:14px; padding-right:14px; }
+}
+@media print { .side,.topbar,form,button,input,#toast,main::after { display:none !important; } }

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Grace Garden Mission Church</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .cal { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; text-align:center; }
+    .cal button { border-radius:6px; margin:0; padding:8px 2px; }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:6px 0; }
+    .row > input,.row > select { width:auto; }
+    .row span { min-width:160px; }
+    button.on { background:var(--leaf); }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="side">
+      <div class="logo-box">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3v28M14 12h20" stroke="#e8d28a" stroke-width="4" stroke-linecap="round"/><path d="M5 35c10 3 23 2 38-9-4 13-17 20-38 9Z" fill="#9cc47c"/></svg>
+        <b>Grace Garden</b><small>MISSION CHURCH</small>
+      </div>
+      <nav id="nav"></nav>
+    </aside>
+    <!-- NILALAMAN -->
+    <div class="content">
+      <div class="topbar"><span id="who"></span><button id="theme">Light/Dark</button></div>
+      <main id="main">Loading...</main>
+    </div>
+  </div>
+  <p id="toast" role="status"></p>
+  <script src="js/modules-config.js"></script>
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/attendance.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>
