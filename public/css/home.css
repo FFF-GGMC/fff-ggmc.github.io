@@ -143,3 +143,6 @@ kbd { font-size:.7rem; border:1px solid var(--line); border-radius:6px; padding:
 .setup-notice { max-width:1180px; margin:16px auto; padding:14px 18px; border-left:4px solid #c58b20; border-radius:8px; background:#fff5d8; color:#49370d; }
 #hero[hidden], #home[hidden], #sermons[hidden], #activities[hidden], #about[hidden], #missing[hidden] { display:none !important; }
 @media (max-width:800px) { .top { flex-wrap:wrap; } #menu { display:none; } .brand { flex:1; } }
+
+/* ===== LOGO ===== */
+.brand-logo { width:42px; height:42px; border-radius:50%; object-fit:cover; margin-right:8px; flex:none; }

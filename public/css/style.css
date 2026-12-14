@@ -89,3 +89,6 @@ tbody tr:nth-child(even) td { background:var(--mint); }
   main,.topbar { padding-left:14px; padding-right:14px; }
 }
 @media print { .side,.topbar,form,button,input,#toast,main::after { display:none !important; } }
+/* ===== LOGO ===== */
+.logo { border-radius:50%; object-fit:cover; box-shadow:0 4px 14px #0004; }
+.side-logo { width:84px; height:84px; border-radius:50%; object-fit:cover; box-shadow:0 4px 14px #0006; }
