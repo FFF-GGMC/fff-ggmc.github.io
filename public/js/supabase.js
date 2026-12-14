@@ -110,7 +110,8 @@ window.churchApi = async (endpoint, method='GET', body) => {
   if (name === 'home') {
     const names=['sermons','activities','events','about','ministries','leaders','gallery','faq'];
     const results=await Promise.all(names.map(async n=>[n,await recordsFor(n,true)]));
-    const d=Object.fromEntries(results); const about=d.about[0]||{}; const today=new Date().toLocaleDateString('en-CA');
+    const d=Object.fromEntries(results); const about={...(d.about[0]||{})};
+    ['mimage','yimage'].forEach(k=>{ about[k]=about[k]?photoUrl(about[k]):''; }); const today=new Date().toLocaleDateString('en-CA');
     return {info:{address:about.maddress||'Multipurpose Hall, Avignon St., Goodwill 3, San Antonio, Paranaque City',schedule:about.mtime||'To be announced'},about,
       sermons:d.sermons.map(s=>({...s,image:s.image?photoUrl(s.image):'',hasLesson:!!s.lesson,lesson:s.lesson?photoUrl(s.lesson):''})).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))),
       activities:d.activities.map(a=>({...a,images:photoList(a.images)})).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))),
@@ -146,6 +147,3 @@ window.churchApi = async (endpoint, method='GET', body) => {
   throw new Error('Unsupported request');
 };
 window.churchPhoto = photoUrl;
-
-
-

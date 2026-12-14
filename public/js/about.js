@@ -16,7 +16,7 @@ function service(a, p, label) {
   [['📍', 'address'], ['📅', 'schedule'], ['🕘', 'time'], ['ℹ️', 'info']].forEach(([icon, k]) =>
     g(k) && put(facts, make('p', `${icon} ${g(k)}`)));
   put(part, facts.children.length && facts);
-  if (g('verse')) put(part, put(make('blockquote'), make('p', `“${g('verse')}”`),
+  if (g('verse')) put(part, put(make('blockquote'), make('p', `“${g('verse').replace(/^[\s"“”‘’']+|[\s"“”]+$/g, '')}”`),
     g('ref') && make('cite', g('ref')), g('message') && make('p', g('message'))));
   const cards = tag('div', 'three');
   [['Mission', 'mission'], ['Vision', 'vision'], ['Core Values', 'values']].forEach(([name, k]) => {
