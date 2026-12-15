@@ -271,12 +271,11 @@ $('theme').onclick = () => document.body.classList.toggle('dark');
   try {
     ({ user: me, modules } = await api('me'));
   } catch (err) {
-    $('main').replaceChildren(
-      el('h2', 'Hindi mabuksan ang Dashboard'),
-      el('p', err.message || 'Hindi ma-verify ang account.'),
-      el('p', 'Mag-login ulit kung expired ang session.'),
-      el('a', 'Back to Login', { href: 'login.html', className: 'btn' })
-    );
+    // Walang active session: bumalik sa login page nang walang error screen.
+    // Nananatili ang authentication check para hindi mabuksan ang dashboard
+    // nang walang valid na account/session.
+    console.info('Dashboard access requires an active login session.');
+    location.replace('login.html');
     return;
   }
   $('who').textContent = `${me.username} (${me.role})`;

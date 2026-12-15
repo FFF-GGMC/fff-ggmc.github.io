@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251d">
   <title>Login | Grace Garden Mission Church</title>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
@@ -9,42 +10,59 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/redesign.css">
 </head>
-<body class="login">
-  <!-- DAHON -->
-  <svg class="leaves" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g fill="#6f9a52" opacity=".55"><ellipse cx="80" cy="90" rx="95" ry="28" transform="rotate(35 80 90)"/><ellipse cx="170" cy="40" rx="85" ry="24" transform="rotate(62 170 40)"/><ellipse cx="40" cy="200" rx="85" ry="24" transform="rotate(8 40 200)"/><ellipse cx="130" cy="170" rx="70" ry="20" transform="rotate(-25 130 170)"/></g>
-    <g fill="#4a7c3a" opacity=".5"><ellipse cx="930" cy="600" rx="95" ry="28" transform="rotate(35 930 600)"/><ellipse cx="860" cy="650" rx="85" ry="24" transform="rotate(-20 860 650)"/><ellipse cx="970" cy="500" rx="80" ry="22" transform="rotate(75 970 500)"/><ellipse cx="900" cy="540" rx="70" ry="20" transform="rotate(10 900 540)"/></g>
-  </svg>
-  <a class="home-link" href="./index.html">← Back to Home</a>
-
-  <!-- LOGIN -->
-  <form id="loginForm" class="arch">
-    <img class="logo" src="images/logo.png" alt="Grace Garden Missions Church logo">
-    <h1>Grace Garden<br>Mission Church</h1>
-    <p class="portal">MEMBER &amp; OFFICER PORTAL</p>
-    <label>Email Address
-      <span class="field"><i>👤</i><input name="username" placeholder="Enter your email" autocomplete="username" required></span></label>
-    <label>Password
-      <span class="field"><i>🔒</i><input name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
-      <button type="button" id="eye" aria-label="Show password">👁</button></span></label>
-    <div class="opts">
-      <label class="inline"><input type="checkbox" id="show"> Show password</label>
-      <a href="#" id="forgot">Forgot Password?</a>
-    </div>
-    <label class="inline"><input type="checkbox" name="remember"> Remember me</label>
-    <button class="go">Log in</button>
-    <p id="error" role="alert"></p>
-    <p class="note">🛡 Secure Access · Need help? <a href="#" id="help">Contact Administrator</a></p>
-  </form>
-
-  <!-- BIBLE -->
-  <svg class="bible" viewBox="0 0 400 120" aria-hidden="true">
-    <path d="M200 30C150 5 80 8 20 30V100C80 80 150 80 200 105C250 80 320 80 380 100V30C320 8 250 5 200 30Z" fill="#f8f1d8" stroke="#8a6a3a" stroke-width="4"/>
-    <path d="M200 30V105" stroke="#8a6a3a" stroke-width="3"/>
-    <path d="M40 45C90 35 150 40 185 52M40 62C90 52 150 57 185 69M215 52C250 40 310 35 360 45M215 69C250 57 310 52 360 62" stroke="#c9b98a" stroke-width="2" fill="none"/>
-  </svg>
-  <p class="verse">“The Lord is my shepherd; I shall not want.” <b>— Psalm 23:1</b></p>
+<body class="login redesigned-login">
+  <nav class="reference-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a><a class="current" href="login.html" aria-current="page">Login</a>
+  </nav>
+  <main class="login-shell">
+    <section class="login-art" aria-label="Church welcome">
+      <div class="arch-art"><div class="arch-inner"><svg class="arch-svg" viewBox="0 0 300 440" role="img" aria-label="Cross with rays of light and olive branches" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff4c2" stop-opacity=".95"/><stop offset="1" stop-color="#fff4c2" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d98a"/><stop offset=".55" stop-color="#d6b04a"/><stop offset="1" stop-color="#a97f22"/></linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#8a6a1f" flood-opacity=".35"/></filter>
+  </defs>
+  <circle cx="150" cy="150" r="125" fill="url(#glow)"/>
+  <g stroke="#d6b04a" stroke-width="1.4" stroke-opacity=".28" stroke-linecap="round"><line x1="150" y1="150" x2="-106.1" y2="104.9" /><line x1="150" y1="150" x2="-94.3" y2="61.1" /><line x1="150" y1="150" x2="-75.2" y2="20.0" /><line x1="150" y1="150" x2="-49.2" y2="-17.1" /><line x1="150" y1="150" x2="-17.1" y2="-49.2" /><line x1="150" y1="150" x2="20.0" y2="-75.2" /><line x1="150" y1="150" x2="61.1" y2="-94.3" /><line x1="150" y1="150" x2="104.9" y2="-106.1" /><line x1="150" y1="150" x2="150.0" y2="-110.0" /><line x1="150" y1="150" x2="195.1" y2="-106.1" /><line x1="150" y1="150" x2="238.9" y2="-94.3" /><line x1="150" y1="150" x2="280.0" y2="-75.2" /><line x1="150" y1="150" x2="317.1" y2="-49.2" /><line x1="150" y1="150" x2="349.2" y2="-17.1" /><line x1="150" y1="150" x2="375.2" y2="20.0" /><line x1="150" y1="150" x2="394.3" y2="61.1" /><line x1="150" y1="150" x2="406.1" y2="104.9" /></g>
+  <circle cx="150" cy="150" r="78" fill="none" stroke="#d6b04a" stroke-opacity=".55" stroke-width="1.6"/>
+  <circle cx="150" cy="150" r="92" fill="none" stroke="#79b58b" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <g filter="url(#soft)" fill="url(#gold)">
+    <rect x="139" y="78" width="22" height="146" rx="6"/>
+    <rect x="108" y="117" width="84" height="22" rx="6"/>
+  </g>
+  <rect x="145" y="84" width="4" height="134" rx="2" fill="#fff" opacity=".35"/>
+  <path d="M58 61Q58 70 67 70Q58 70 58 79Q58 70 49 70Q58 70 58 61Z" fill="#d6b04a" opacity="0.8"/><path d="M246 51Q246 58 253 58Q246 58 246 65Q246 58 239 58Q246 58 246 51Z" fill="#d6b04a" opacity="0.8"/><path d="M232 190Q232 196 238 196Q232 196 232 202Q232 196 226 196Q232 196 232 190Z" fill="#d6b04a" opacity="0.65"/><path d="M74 203Q74 208 79 208Q74 208 74 213Q74 208 69 208Q74 208 74 203Z" fill="#d6b04a" opacity="0.6"/><path d="M200 92Q200 96 204 96Q200 96 200 100Q200 96 196 96Q200 96 200 92Z" fill="#d6b04a" opacity="0.6"/><circle cx="98" cy="40" r="2.2" fill="#d6b04a" opacity=".55"/><circle cx="190" cy="34" r="2.2" fill="#d6b04a" opacity=".55"/><circle cx="40" cy="142" r="2.2" fill="#d6b04a" opacity=".55"/><circle cx="262" cy="150" r="2.2" fill="#d6b04a" opacity=".55"/><circle cx="120" cy="238" r="2.2" fill="#d6b04a" opacity=".55"/><circle cx="188" cy="246" r="2.2" fill="#d6b04a" opacity=".55"/>
+  <path d="M96 268 Q150 292 204 268" fill="none" stroke="#d6b04a" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M120 282 Q150 296 180 282" fill="none" stroke="#d6b04a" stroke-opacity=".35" stroke-width="1.4" stroke-linecap="round"/>
+  <g><path d="M148 408 C70 396 44 330 70 262" fill="none" stroke="#3f7a58" stroke-width="3" stroke-linecap="round"/><ellipse cx="15.0" cy="0" rx="15.0" ry="5.7" fill="#79b58b" transform="translate(130.3 404.1) rotate(-215.8)"/><ellipse cx="15.0" cy="0" rx="15.0" ry="5.7" fill="#5f9f78" transform="translate(130.3 404.1) rotate(-111.8)"/><ellipse cx="14.2" cy="0" rx="14.2" ry="5.4" fill="#79b58b" transform="translate(109.2 395.7) rotate(-204.2)"/><ellipse cx="14.2" cy="0" rx="14.2" ry="5.4" fill="#5f9f78" transform="translate(109.2 395.7) rotate(-100.2)"/><ellipse cx="13.4" cy="0" rx="13.4" ry="5.1" fill="#79b58b" transform="translate(91.8 384.0) rotate(-191.7)"/><ellipse cx="13.4" cy="0" rx="13.4" ry="5.1" fill="#5f9f78" transform="translate(91.8 384.0) rotate(-87.7)"/><ellipse cx="12.6" cy="0" rx="12.6" ry="4.8" fill="#79b58b" transform="translate(78.3 369.6) rotate(-178.6)"/><ellipse cx="12.6" cy="0" rx="12.6" ry="4.8" fill="#5f9f78" transform="translate(78.3 369.6) rotate(-74.6)"/><ellipse cx="11.8" cy="0" rx="11.8" ry="4.5" fill="#79b58b" transform="translate(68.5 352.8) rotate(-165.9)"/><ellipse cx="11.8" cy="0" rx="11.8" ry="4.5" fill="#5f9f78" transform="translate(68.5 352.8) rotate(-61.9)"/><ellipse cx="11.0" cy="0" rx="11.0" ry="4.2" fill="#79b58b" transform="translate(62.5 334.0) rotate(-153.9)"/><ellipse cx="11.0" cy="0" rx="11.0" ry="4.2" fill="#5f9f78" transform="translate(62.5 334.0) rotate(-49.9)"/><ellipse cx="10.2" cy="0" rx="10.2" ry="3.9" fill="#79b58b" transform="translate(60.3 313.7) rotate(-142.9)"/><ellipse cx="10.2" cy="0" rx="10.2" ry="3.9" fill="#5f9f78" transform="translate(60.3 313.7) rotate(-38.9)"/><ellipse cx="9.4" cy="0" rx="9.4" ry="3.6" fill="#79b58b" transform="translate(61.8 292.3) rotate(-133.1)"/><ellipse cx="9.4" cy="0" rx="9.4" ry="3.6" fill="#5f9f78" transform="translate(61.8 292.3) rotate(-29.1)"/><ellipse cx="8.6" cy="0" rx="8.6" ry="3.3" fill="#79b58b" transform="translate(67.1 270.1) rotate(-124.1)"/><ellipse cx="8.6" cy="0" rx="8.6" ry="3.3" fill="#5f9f78" transform="translate(67.1 270.1) rotate(-20.1)"/><ellipse cx="10" cy="0" rx="10" ry="4" fill="#79b58b" transform="translate(70.0 262.0) rotate(-69.1)"/></g>
+  <g transform="translate(300 0) scale(-1 1)"><path d="M148 408 C70 396 44 330 70 262" fill="none" stroke="#3f7a58" stroke-width="3" stroke-linecap="round"/><ellipse cx="15.0" cy="0" rx="15.0" ry="5.7" fill="#79b58b" transform="translate(130.3 404.1) rotate(-215.8)"/><ellipse cx="15.0" cy="0" rx="15.0" ry="5.7" fill="#5f9f78" transform="translate(130.3 404.1) rotate(-111.8)"/><ellipse cx="14.2" cy="0" rx="14.2" ry="5.4" fill="#79b58b" transform="translate(109.2 395.7) rotate(-204.2)"/><ellipse cx="14.2" cy="0" rx="14.2" ry="5.4" fill="#5f9f78" transform="translate(109.2 395.7) rotate(-100.2)"/><ellipse cx="13.4" cy="0" rx="13.4" ry="5.1" fill="#79b58b" transform="translate(91.8 384.0) rotate(-191.7)"/><ellipse cx="13.4" cy="0" rx="13.4" ry="5.1" fill="#5f9f78" transform="translate(91.8 384.0) rotate(-87.7)"/><ellipse cx="12.6" cy="0" rx="12.6" ry="4.8" fill="#79b58b" transform="translate(78.3 369.6) rotate(-178.6)"/><ellipse cx="12.6" cy="0" rx="12.6" ry="4.8" fill="#5f9f78" transform="translate(78.3 369.6) rotate(-74.6)"/><ellipse cx="11.8" cy="0" rx="11.8" ry="4.5" fill="#79b58b" transform="translate(68.5 352.8) rotate(-165.9)"/><ellipse cx="11.8" cy="0" rx="11.8" ry="4.5" fill="#5f9f78" transform="translate(68.5 352.8) rotate(-61.9)"/><ellipse cx="11.0" cy="0" rx="11.0" ry="4.2" fill="#79b58b" transform="translate(62.5 334.0) rotate(-153.9)"/><ellipse cx="11.0" cy="0" rx="11.0" ry="4.2" fill="#5f9f78" transform="translate(62.5 334.0) rotate(-49.9)"/><ellipse cx="10.2" cy="0" rx="10.2" ry="3.9" fill="#79b58b" transform="translate(60.3 313.7) rotate(-142.9)"/><ellipse cx="10.2" cy="0" rx="10.2" ry="3.9" fill="#5f9f78" transform="translate(60.3 313.7) rotate(-38.9)"/><ellipse cx="9.4" cy="0" rx="9.4" ry="3.6" fill="#79b58b" transform="translate(61.8 292.3) rotate(-133.1)"/><ellipse cx="9.4" cy="0" rx="9.4" ry="3.6" fill="#5f9f78" transform="translate(61.8 292.3) rotate(-29.1)"/><ellipse cx="8.6" cy="0" rx="8.6" ry="3.3" fill="#79b58b" transform="translate(67.1 270.1) rotate(-124.1)"/><ellipse cx="8.6" cy="0" rx="8.6" ry="3.3" fill="#5f9f78" transform="translate(67.1 270.1) rotate(-20.1)"/><ellipse cx="10" cy="0" rx="10" ry="4" fill="#79b58b" transform="translate(70.0 262.0) rotate(-69.1)"/></g>
+</svg></div></div>
+      <p class="login-verse">“The Lord is my shepherd; I shall not want.”<br><span>— Psalm 23:1</span></p>
+    </section>
+    <section class="login-panel">
+      <img class="portal-logo" src="images/logo.png" alt="Grace Garden Mission Church logo">
+      <p class="portal">MEMBER &amp; OFFICER PORTAL</p>
+      <h1>Welcome to Grace<br>Garden</h1>
+      <form id="loginForm" class="login-form">
+        <label>Email Address
+          <span class="field"><input name="username" type="email" placeholder="Enter your email" autocomplete="username" required></span>
+        </label>
+        <label>Password
+          <span class="field"><input name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" id="eye" aria-label="Show password">◉</button></span>
+        </label>
+        <div class="login-options">
+          <label class="inline"><input type="checkbox" id="show"> Show password</label>
+          <a href="#" id="forgot">Forgot Password?</a>
+        </div>
+        <label class="inline remember"><input type="checkbox" name="remember"> Remember me</label>
+        <button class="go" type="submit">Log in</button>
+        <p id="error" role="alert" aria-live="polite"></p>
+        <p class="note">Secure Access · Need help? <a href="#" id="help">Contact Administrator</a></p>
+      </form>
+    </section>
+  </main>
   <script src="js/config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase.js"></script>

@@ -21,10 +21,15 @@ function toast(text) {
 const root = document.documentElement;
 if (localStorage.theme ? localStorage.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches)
   root.classList.add('dark');
-const paintTheme = () => $('theme').textContent = root.classList.contains('dark') ? '☀' : '☾';
+const paintTheme = () => {
+  const dark = root.classList.contains('dark');
+  $('theme').textContent = dark ? '☀' : '☾';
+  $('theme').setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  $('theme').title = dark ? 'Light mode' : 'Dark mode';
+};
 $('theme').onclick = () => {
   root.classList.toggle('dark');
-  localStorage.theme = root.classList.contains('dark') ? 'dark' : 'light';
+  try { localStorage.theme = root.classList.contains('dark') ? 'dark' : 'light'; } catch {}
   paintTheme();
 };
 paintTheme();
