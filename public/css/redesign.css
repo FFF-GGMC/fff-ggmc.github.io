@@ -99,10 +99,10 @@ body:not(.login):not(.redesigned-dashboard) #hero h1 em { color:var(--gg-green);
 body:not(.login):not(.redesigned-dashboard) .eyebrow { color:var(--gg-green); }
 body:not(.login):not(.redesigned-dashboard) #avatar { background:transparent; border:2px solid var(--gg-gold); color:var(--gg-sage); }
 body:not(.login):not(.redesigned-dashboard) .glass { position:relative; min-height:390px; display:flex; flex-direction:column; justify-content:flex-end;
-  padding:28px; border:16px solid #b9d9b5; border-radius:220px 220px 26px 26px;
-  background:radial-gradient(ellipse at 50% 30%,#fffde9,#cfe5c9 75%); box-shadow:none; }
-body:not(.login):not(.redesigned-dashboard) .glass p { margin:0; padding:22px; border:1px solid #ffffff66; border-radius:26px;
-  background:#274b3cdd; color:var(--gg-sage); font:600 1.35rem/1.4 var(--gg-serif); }
+  padding:0; border:0 !important; border-radius:0;
+  background:none !important; box-shadow:none; }
+body:not(.login):not(.redesigned-dashboard) .glass p { margin:0; padding:0; border:0; border-radius:0;
+  background:none; color:var(--gg-sage); font:600 1.35rem/1.4 var(--gg-serif); }
 body:not(.login):not(.redesigned-dashboard) .glass b { display:block; padding:0 22px 16px; margin-top:-2px; border-radius:0 0 26px 26px; background:#274b3cdd; color:var(--gg-gold); }
 body:not(.login):not(.redesigned-dashboard) .quote { display:none; }
 body:not(.login):not(.redesigned-dashboard) .gold { background:linear-gradient(100deg,#78b68a,#cce8d2); color:#10251d; border:0; }
@@ -235,8 +235,8 @@ body:not(.login):not(.redesigned-dashboard) #hero {
   --gg-sage:#cce8d2; --gg-green:#79b58b; --gg-gold:#dfbf65; --gg-muted:#9bb5a5; --gg-line:#28483b;
 }
 
-/* VERSE: isang buong card (verse + reference), hindi na hiwalay/putol */
-body:not(.login):not(.redesigned-dashboard) .glass .verse-card { padding:22px 22px 18px; border:1px solid #ffffff66; border-radius:26px; background:#274b3cdd; }
+/* VERSE: words lang (walang border, walang box) */
+body:not(.login):not(.redesigned-dashboard) .glass .verse-card { padding:0; border:0; border-radius:0; background:none; text-shadow:0 2px 10px #000c,0 0 3px #0008; }
 body:not(.login):not(.redesigned-dashboard) .glass .verse-card p { margin:0 0 14px; padding:0; border:0; border-radius:0; background:none; }
 body:not(.login):not(.redesigned-dashboard) .glass .verse-card b { display:block; margin:0; padding:0; border-radius:0; background:none; color:var(--gg-gold); }
 
