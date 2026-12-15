@@ -8,12 +8,60 @@ document.getElementById('eye').addEventListener('click', () => {
   showPassword(on);
   document.getElementById('show').checked = on;
 });
-['forgot', 'help'].forEach(id => {
-  document.getElementById(id).addEventListener('click', e => {
-    e.preventDefault();
-    note.className = 'info';
-    note.textContent = 'Makipag-ugnayan sa church administrator para matulungan sa account o password.';
-  });
+document.getElementById('help').addEventListener('click', e => {
+  e.preventDefault();
+  note.className = 'info';
+  note.textContent = 'Makipag-ugnayan sa church administrator para matulungan sa account o password.';
+});
+
+// ===== FORGOT PASSWORD =====
+// Ang form ay ginagawa dito sa JS, kaya hindi na kailangang galawin ang login.html.
+const forgotForm = document.createElement('form');
+forgotForm.id = 'forgotForm';
+forgotForm.className = 'login-form';
+forgotForm.hidden = true;
+forgotForm.innerHTML = `
+  <p class="forgot-intro">Ilagay ang email ng account mo. Padadalhan ka namin ng link para gumawa ng bagong password.</p>
+  <label>Email Address
+    <span class="field"><input name="email" type="email" placeholder="Enter your email" autocomplete="email" required></span>
+  </label>
+  <button class="go" type="submit">Send Reset Link</button>
+  <p id="forgotMsg" class="form-msg" role="alert" aria-live="polite"></p>
+  <p class="note"><a href="#" id="backLogin">← Bumalik sa Login</a></p>`;
+form.insertAdjacentElement('afterend', forgotForm);
+
+const forgotMsg = document.getElementById('forgotMsg');
+const showForgot = on => {
+  form.hidden = on;
+  forgotForm.hidden = !on;
+  forgotMsg.textContent = '';
+  if (on) forgotForm.elements.email.value = form.elements.username.value.trim();
+};
+document.getElementById('forgot').addEventListener('click', e => { e.preventDefault(); showForgot(true); });
+document.getElementById('backLogin').addEventListener('click', e => { e.preventDefault(); showForgot(false); });
+
+forgotForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const button = forgotForm.querySelector('.go');
+  const email = forgotForm.elements.email.value.trim();
+  button.disabled = true;
+  forgotMsg.className = 'form-msg';
+  forgotMsg.textContent = 'Nagpapadala...';
+  try {
+    const redirectTo = new URL('reset-password.html', window.location.href).href;
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo });
+    if (error) throw error;
+    forgotMsg.className = 'form-msg info';
+    forgotMsg.textContent = 'Naipadala na! Tingnan ang inbox (at spam folder) ng email mo para sa reset link.';
+  } catch (err) {
+    console.error('Reset email failed:', err);
+    forgotMsg.className = 'form-msg';
+    forgotMsg.textContent = /rate limit/i.test(err.message || '')
+      ? 'Masyadong maraming request. Maghintay sandali bago subukan ulit.'
+      : (err.message || 'Hindi maipadala ang reset link.');
+  } finally {
+    button.disabled = false;
+  }
 });
 
 form.addEventListener('submit', async e => {
